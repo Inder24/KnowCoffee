@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom animations ───────────────────────────────── */
+@keyframes pourIn {
+  from {
+    max-height: 0;
+    opacity: 0.5;
+  }
+  to {
+    max-height: 500px;
+    opacity: 1;
+  }
+}
+
+@keyframes foamSettle {
+  0%   { border-radius: 40% 40% 0 0; }
+  50%  { border-radius: 60% 60% 0 0; }
+  100% { border-radius: 50% 50% 0 0; }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(201, 135, 58, 0); }
+  50%       { box-shadow: 0 0 16px rgba(201, 135, 58, 0.55); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Animation utility classes ───────────────────────── */
+.animate-slide-in-right {
+  animation: slideInRight 0.35s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ── Coffee glass layer animations ───────────────────── */
+.pour-layer {
+  animation: pourIn 0.4s ease-out both;
+  transform-origin: bottom;
+}
+
+.foam-layer {
+  animation: pourIn 0.4s ease-out both, foamSettle 1.2s ease-in-out 0.4s infinite alternate;
+}
+
+/* ── Custom scrollbar for ingredient shelf ───────────── */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: #3D2515;
+  border-radius: 2px;
+}
+
+/* ── Base styles ─────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #1A0F08;
+  color: #F5E6D3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent tap highlight on mobile */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Feature keyframes ───────────────────────────────── */
+@keyframes hintNeeded {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2); }
+  50%       { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.75), 0 0 10px rgba(245, 158, 11, 0.3); }
+}
+
+@keyframes celebratePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(201, 135, 58, 0); }
+  40%  { box-shadow: 0 0 0 14px rgba(201, 135, 58, 0.55); }
+  100% { box-shadow: 0 0 0 22px rgba(201, 135, 58, 0); }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.8); opacity: 0.5; }
+  60%  { transform: scale(1.06); }
+  100% { transform: scale(1.0);  opacity: 1; }
+}
+
+@keyframes steamRise {
+  0%   { opacity: 0;   transform: translateY(0)     scaleX(1);   }
+  20%  { opacity: 0.7; }
+  80%  { opacity: 0.3; }
+  100% { opacity: 0;   transform: translateY(-38px) scaleX(1.5); }
+}
+
+/* ── Feature utility classes ─────────────────────────── */
+.animate-hint-needed {
+  animation: hintNeeded 1.6s ease-in-out infinite;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.animate-celebrate-pulse {
+  animation: celebratePulse 0.8s ease-out forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.hint-optional {
+  border: 1px dashed rgba(245, 158, 11, 0.4) !important;
+}
+
+.hint-hurts {
+  background-color: rgba(244, 63, 94, 0.08) !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+.tooltip-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  z-index: 50;
+  background: #2A1508;
+  border: 1px solid rgba(201, 135, 58, 0.3);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.2s ease-out;
+  pointer-events: none;
+}
+
+.layer-hover-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(26, 15, 8, 0.85);
+  border: 1px solid rgba(201, 135, 58, 0.5);
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: #F5E6D3;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fadeIn 0.15s ease-out;
+  z-index: 30;
+}
+
+.steam-wisp {
+  stroke: rgba(245, 230, 210, 0.55);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+  transform-origin: bottom center;
+  animation: steamRise 2.4s ease-in-out infinite;
+}
+
+.perfect-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(201, 135, 58, 0.15);
+  border: 1px solid rgba(201, 135, 58, 0.5);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  color: #C9873A;
+  animation: fadeIn 0.3s ease-out;
+}
